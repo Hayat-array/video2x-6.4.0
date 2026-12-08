@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Video2X Studio | Local Video Restoration & Enhancement</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="background-glow"></div>
+  <div class="background-glow-2"></div>
+
+  <div class="app-container">
+    <!-- Top Header -->
+    <header class="app-header">
+      <div class="brand">
+        <div class="logo-icon">
+          <i class="fa-solid fa-wand-magic-sparkles"></i>
+        </div>
+        <div class="brand-text">
+          <h1>Video2X <span>Studio</span></h1>
+          <span class="version-tag">v6.4.0 Local Restoration Engine</span>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <div class="gpu-badge" id="gpuBadge">
+          <span class="pulse-dot"></span>
+          <i class="fa-solid fa-microchip"></i>
+          <span id="gpuName">Detecting Hardware...</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Workspace Grid -->
+    <main class="main-grid">
+      <!-- Left Column: Source & Engine Configuration -->
+      <section class="config-panel">
+        
+        <!-- Step 1: Input Video Selection & Source Intelligence -->
+        <div class="glass-card section-card">
+          <div class="card-header">
+            <span class="step-num">1</span>
+            <div>
+              <h2>Source Video & Content Intelligence</h2>
+              <p class="section-desc">Local container analysis, aspect ratio & graphics profiling</p>
+            </div>
+          </div>
+
+          <div class="drop-zone" id="dropZone">
+            <i class="fa-solid fa-cloud-arrow-up drop-icon"></i>
+            <p class="drop-text">Drag & drop your video here, or <label for="fileInput" class="browse-link">Browse</label></p>
+            <input type="file" id="fileInput" accept="video/*" style="display: none;">
+            <div class="selected-file-info" id="selectedFileInfo" style="display: none;">
+              <i class="fa-regular fa-file-video"></i>
+              <span id="selectedFileName">No file selected</span>
+            </div>
+          </div>
+
+          <div class="manual-path-box">
+            <label for="inputPath">Or enter absolute video path:</label>
+            <div class="input-with-btn">
+              <input type="text" id="inputPath" placeholder="e.g. C:\Users\7K\Downloads\wedding_invitation.mp4">
+            </div>
+          </div>
+
+          <!-- Quick Select Recent Videos -->
+          <div class="recent-videos-section">
+            <div class="recent-header">
+              <span><i class="fa-solid fa-clock-rotate-left"></i> Recent Videos</span>
+              <button class="btn-text" id="refreshRecentBtn" title="Refresh list"><i class="fa-solid fa-rotate-right"></i></button>
+            </div>
+            <div class="recent-list" id="recentVideosList">
+              <div class="loading-spinner"><i class="fa-solid fa-circle-notch fa-spin"></i> Finding local videos...</div>
+            </div>
+          </div>
+
+          <!-- Source Intelligence Card (Revealed on probe) -->
+          <div class="source-intel-card" id="sourceIntelCard" style="display: none;">
+            <div class="intel-header">
+              <div class="content-tag" id="contentTag">
+                <i class="fa-solid fa-gem"></i>
+                <span id="contentTypeLabel">Wedding & Typography Graphics</span>
+              </div>
+              <span class="scaling-rationale-badge" id="scalingStrategyBadge">1.0x Native Clean Restoration</span>
+            </div>
+
+            <div class="intel-grid">
+              <div class="intel-item">
+                <span class="intel-lbl">Source Resolution</span>
+                <strong class="intel-val" id="intelRes">1200 × 1680</strong>
+              </div>
+              <div class="intel-item">
+                <span class="intel-lbl">Frame Count</span>
+                <strong class="intel-val" id="intelFrames">1047 frames</strong>
+              </div>
+              <div class="intel-item">
+                <span class="intel-lbl">Duration & FPS</span>
+                <strong class="intel-val" id="intelDurFps">00:34 (29.97 FPS)</strong>
+              </div>
+              <div class="intel-item">
+                <span class="intel-lbl">Audio Stream</span>
+                <strong class="intel-val success-text" id="intelAudio"><i class="fa-solid fa-volume-high"></i> Preserved</strong>
+              </div>
+            </div>
+
+            <div class="intel-explanation" id="intelExplanation">
+              High-resolution vertical typography detected. Denoising and edge-preservation selected without blowing up frame size, ensuring maximum sharpness in minutes.
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 2: Time Budget & Hardware-Aware Engine Selection -->
+        <div class="glass-card section-card">
+          <div class="card-header">
+            <span class="step-num">2</span>
+            <div>
+              <h2>Time Budget & Enhancement Engine</h2>
+              <p class="section-desc">Hardware-benchmarked algorithms ranked by quality per second</p>
+            </div>
+          </div>
+
+          <!-- Time Budget Selector -->
+          <div class="budget-selector-wrap">
+            <label class="budget-label"><i class="fa-solid fa-stopwatch"></i> Enhancement Time Budget:</label>
+            <div class="budget-pills" id="budgetPills">
+              <button class="budget-pill" data-budget="fast">
+                <span class="pill-title">⚡ Fast</span>
+                <span class="pill-sub">~2 Min</span>
+              </button>
+              <button class="budget-pill active" data-budget="standard">
+                <span class="pill-title">🌟 Standard</span>
+                <span class="pill-sub">~5 Min (Optimal)</span>
+              </button>
+              <button class="budget-pill" data-budget="high_quality">
+                <span class="pill-title">🔬 High Quality</span>
+                <span class="pill-sub">~10 Min</span>
+              </button>
+              <button class="budget-pill" data-budget="max_quality">
+                <span class="pill-title">♾️ Max Quality</span>
+                <span class="pill-sub">No Time Limit</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Candidates List (Dynamically benchmarked & scored) -->
+          <div class="candidates-container" id="candidatesContainer">
+            <div class="candidates-placeholder">
+              <i class="fa-solid fa-microchip fa-fade"></i>
+              <p>Select or probe a video to benchmark restoration engines for your hardware.</p>
+            </div>
+          </div>
+
+          <!-- Advanced Tuning Collapsible -->
+          <div class="advanced-settings-toggle" id="advancedToggle">
+            <span><i class="fa-solid fa-sliders"></i> Advanced Quality & Codec Settings</span>
+            <i class="fa-solid fa-chevron-down toggle-icon" id="toggleIcon"></i>
+          </div>
+
+          <div class="advanced-settings-body" id="advancedBody" style="display: none;">
+            <div class="settings-grid">
+              <div class="setting-item">
+                <label>Quality Grade (CRF):</label>
+                <select id="encoderQuality">
+                  <option value="16" selected>🌟 Visually Lossless (CRF 16 - Master Grade)</option>
+                  <option value="18">High Fidelity (CRF 18)</option>
+                  <option value="21">Standard (CRF 21)</option>
+                </select>
+              </div>
+
+              <div class="setting-item">
+                <label>Encoder Acceleration:</label>
+                <select id="encoderCodec">
+                  <option value="libx264" selected>H.264 High Profile (libx264 - Maximum Compatibility)</option>
+                  <option value="h264_qsv">Intel QuickSync (h264_qsv Hardware)</option>
+                </select>
+              </div>
+
+              <div class="setting-item">
+                <label>Target Resolution Override:</label>
+                <select id="resOverrideSelect">
+                  <option value="auto" selected>✨ Automatic Source-Aware (Recommended)</option>
+                  <option value="native">1.0x Native Denoise & Restore</option>
+                  <option value="2x">2x AI Super-Resolution</option>
+                  <option value="1080p">Full HD (1920 × 1080)</option>
+                  <option value="4k">4K Ultra HD (3840 × 2160)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Start Action Bar -->
+          <div class="action-bar">
+            <button class="btn-primary" id="startBtn">
+              <i class="fa-solid fa-wand-magic-sparkles"></i> Start Local Restoration
+            </button>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- Right Column: Real-time Monitor, Telemetry & Verification -->
+      <section class="status-panel">
+        
+        <!-- Live Processing HUD -->
+        <div class="glass-card monitor-card">
+          <div class="monitor-header">
+            <h3><i class="fa-solid fa-chart-line"></i> Live Enhancement Telemetry</h3>
+            <span class="status-pill status-idle" id="statusPill">IDLE</span>
+          </div>
+
+          <div class="progress-display">
+            <div class="circular-progress-wrap">
+              <svg class="progress-ring" width="180" height="180">
+                <circle class="progress-ring-bg" stroke="rgba(255,255,255,0.06)" stroke-width="12" fill="transparent" r="74" cx="90" cy="90"/>
+                <circle class="progress-ring-fill" id="progressRing" stroke="url(#gradient)" stroke-width="12" stroke-linecap="round" fill="transparent" r="74" cx="90" cy="90"/>
+                <defs>
+                  <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#00f2fe"/>
+                    <stop offset="100%" stop-color="#4facfe"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+              <div class="progress-text-center">
+                <span class="percent-val" id="percentVal">0%</span>
+                <span class="progress-sub" id="progressStage">Ready</span>
+              </div>
+            </div>
+
+            <div class="stats-grid">
+              <div class="stat-box">
+                <span class="stat-label">Frame Progress</span>
+                <span class="stat-val" id="frameStats">0 / 0</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-label">Rendering Speed</span>
+                <span class="stat-val" id="fpsStat">0.0 FPS</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-label">Elapsed Time</span>
+                <span class="stat-val" id="elapsedStat">00:00:00</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-label">Est. Remaining</span>
+                <span class="stat-val" id="remainingStat">00:00:00</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="stop-btn-wrap" id="stopWrap" style="display: none;">
+            <button class="btn-danger" id="stopBtn">
+              <i class="fa-solid fa-stop"></i> Abort & Clean Up
+            </button>
+          </div>
+
+          <!-- Quality Verification & Completion Report Card -->
+          <div class="completion-card" id="completionCard" style="display: none;">
+            <div class="completion-top">
+              <div class="completion-icon"><i class="fa-solid fa-circle-check"></i></div>
+              <div class="completion-info">
+                <h4 id="verifStatusTitle">🌟 Verified Perfect</h4>
+                <p id="completionPath" class="path-truncate"></p>
+              </div>
+            </div>
+
+            <!-- Verification Checklist -->
+            <div class="verif-checklist" id="verifChecklist">
+              <!-- Dynamically populated -->
+            </div>
+
+            <div class="completion-actions">
+              <button class="btn-action" id="playVideoBtn"><i class="fa-solid fa-play"></i> Play Video</button>
+              <button class="btn-action secondary" id="openFolderBtn"><i class="fa-solid fa-folder-open"></i> Show in Folder</button>
+              <button class="btn-action tertiary" id="compareBtn"><i class="fa-solid fa-sliders"></i> Toggle In-Browser Player</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- In-Browser Video Player (Before / After Inspection) -->
+        <div class="glass-card player-card" id="playerCard" style="display: none;">
+          <div class="player-header">
+            <div class="player-tabs">
+              <button class="player-tab active" id="tabEnhanced"><i class="fa-solid fa-sparkles"></i> Enhanced Output</button>
+              <button class="player-tab" id="tabOriginal"><i class="fa-solid fa-video"></i> Source Original</button>
+            </div>
+            <span class="player-info" id="playerInfoBadge">CRF 16 Lossless</span>
+          </div>
+          <div class="video-container">
+            <video id="webVideoPlayer" controls autoplay muted loop></video>
+          </div>
+        </div>
+
+        <!-- Terminal Logs -->
+        <div class="glass-card terminal-card">
+          <div class="terminal-header">
+            <span><i class="fa-solid fa-terminal"></i> Local Restoration Engine Log</span>
+            <button class="btn-text" id="clearLogBtn">Clear</button>
+          </div>
+          <div class="terminal-body" id="terminalOutput">
+            <p class="log-line info">[System] Video2X Studio initialized. Hardware-aware local engine ready.</p>
+          </div>
+        </div>
+
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
